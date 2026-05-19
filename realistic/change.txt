@@ -1,0 +1,4 @@
+# Real project snapshot. common.glsl is included by triangle_hard.frag and
+# transitively reachable from most shape headers — typical "edit a util,
+# everything blows up" workflow.
+common.glsl

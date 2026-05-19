@@ -1,0 +1,9 @@
+# "Cmd+S without changes" / revert on the shared header: the benchmark
+# rewrites shared.glsl with the *same bytes* each iteration — mtime moves,
+# content does not. Every r{0..3}.frag root #includes shared.glsl, so:
+#   Naive   → marks all 4 roots (it always marks every root)
+#   DAG+BFS → marks all 4 roots (purely topological — they all depend on it)
+#   Hash    → re-reads shared.glsl, the content hash matches the cache,
+#             returns affected=0 — the one scenario where content-hashing
+#             is strictly better than the pure DAG walk.
+shared.glsl

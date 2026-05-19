@@ -1,0 +1,18 @@
+#ifndef PLANET1_MATERIAL_GLSL_
+#define PLANET1_MATERIAL_GLSL_
+
+// Private to planet_1 only. Editing this rebuilds 1/4 PSOs.
+// Pale gold body. The thin ring inherits the same surface descriptor.
+
+#include "../../common/lighting.glsl"
+
+Surface p1_material(vec3 pHit, vec3 nHit) {
+    Surface s;
+    s.albedo    = vec3(0.92, 0.78, 0.40);
+    s.roughness = 0.35;
+    s.metallic  = 0.65;
+    s.emissive  = vec3(0.0);
+    return s;
+}
+
+#endif

@@ -1,0 +1,2 @@
+# Strategy floor: the changed file is the root itself; no include cone.
+flat.frag

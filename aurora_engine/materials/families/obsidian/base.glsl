@@ -1,0 +1,26 @@
+// Family base for the "obsidian" material set.
+
+#ifndef MATERIALS_FAMILIES_OBSIDIAN_BASE_GLSL_
+#define MATERIALS_FAMILIES_OBSIDIAN_BASE_GLSL_
+
+#include "../../../lib/brdf/material.glsl"
+#include "../../../lib/noise/fbm.glsl"
+#include "../../../lib/noise/domain_warp.glsl"
+#include "../../../lib/color/palette.glsl"
+#include "../../../lib/color/spaces.glsl"
+
+// Family base for "obsidian" materials. Concrete members inherit this and add a
+// private detail chain on top.
+vec3 obsidian_base_albedo(vec3 p) {
+    float n = nz_fbm3(p * 1.7 + 61.0, 5);
+    return col_srgb_to_linear(col_palette_default(0.403 + 0.12 * n));
+}
+BrdfSurface obsidian_base_surface(vec3 p, vec3 n) {
+    BrdfSurface s = brdf_default_surface();
+    s.albedo    = obsidian_base_albedo(p);
+    s.roughness = clamp(0.45 + 0.25 * nz_fbm3(nz_warp3(p, 0.3), 4), 0.06, 0.95);
+    s.metallic  = 0.0;
+    return s;
+}
+
+#endif // MATERIALS_FAMILIES_OBSIDIAN_BASE_GLSL_

@@ -1,0 +1,5 @@
+#include "a9.glsl"
+
+float chain_a8(vec2 uv, float t) {
+    return chain_a9(uv, t) + sin(t + uv.x * float(8 + 1)) * 0.01;
+}

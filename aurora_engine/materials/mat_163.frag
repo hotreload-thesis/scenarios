@@ -1,0 +1,37 @@
+#version 450
+
+// aurora_engine — material permutation root #163 (family "slate").
+//
+// One of 256 sibling root shaders. It reuses a slice of the engine library
+// (lib/brdf, lib/noise, lib/color) plus this material's family base and its
+// private detail chain. Editing this material's private leaf
+// (materials/families/slate/m163/detail_micro.glsl) invalidates only THIS root.
+
+#include "families/slate/m163/material.glsl"
+#include "../lib/lighting/punctual.glsl"
+#include "../lib/lighting/ibl.glsl"
+#include "../lib/color/grading.glsl"
+
+layout(location = 0) in vec2 fragUV;
+layout(location = 1) in vec3 fragColor;
+layout(location = 0) out vec4 outColor;
+
+layout(push_constant) uniform PushConstants {
+    float time;
+} pc;
+
+void main() {
+    vec3 p = vec3(fragUV * 2.0 - 1.0, 0.0);
+    vec3 n = vec3(0.0, 0.0, 1.0);
+    vec3 v = vec3(0.0, 0.0, 1.0);
+    vec3 lightDir = normalize(vec3(sin(pc.time) * 0.5, -0.4, -0.7));
+
+    BrdfSurface s = slate_3_material(p, n);
+
+    vec3 col  = lit_directional(s, n, v, lightDir, vec3(2.5));
+    col      += lit_ibl_diffuse(n, s.albedo) * 0.4;
+    col      += lit_ibl_specular(n, v, mix(s.f0, s.albedo, s.metallic), s.roughness);
+    col       = col_grade_cinematic(col);
+
+    outColor = vec4(mix(col, fragColor, 0.03), 1.0);
+}
