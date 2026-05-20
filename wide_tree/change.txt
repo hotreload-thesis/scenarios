@@ -1,3 +1,0 @@
-# Single leaf change: BFS walks one path to the root; hash re-walks the
-# whole 40-node cone; naive returns the (one) root regardless.
-l3_0_0_0.glsl

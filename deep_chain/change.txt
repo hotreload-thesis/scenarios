@@ -1,2 +1,0 @@
-# Deepest leaf changed: tests how strategies scale with chain length.
-a30.glsl

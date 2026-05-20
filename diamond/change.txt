@@ -1,4 +1,0 @@
-# common.glsl is included by the vert, the root frag, and every effect
-# header. Editing it invalidates both roots and forces a re-hash of the
-# entire 51-file include cone.
-common.glsl

@@ -1,5 +1,0 @@
-# Editing one private header touches exactly one root.
-# DagBfs:  BFS over reverse edges visits {priv0, r0} = 2 nodes  -> affected=1.
-# Naive:   copies all 500 root strings regardless                -> affected=500.
-# Hash:    re-reads every root's cone (500 files)                -> affected=0 in steady state.
-priv0.glsl
