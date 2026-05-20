@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+#
+# Licensed under the MIT License. You are free to use, copy, modify, and
+# distribute this file. See the LICENSE file at the repository root.
+
 """Generator for the `aurora_engine` invalidation-benchmark scenario.
 
 This scenario is built to be (a) *very large*, (b) *realistically layered*
@@ -58,8 +64,50 @@ def guard_for(relpath):
     return base + "_"
 
 
+# ---------------------------------------------------------------------------
+# MIT license header prepended to every generated file. Keep this in sync with
+# the repository LICENSE file.
+
+_GLSL_LICENSE = [
+    "// SPDX-License-Identifier: MIT",
+    "// Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>",
+    "//",
+    "// Licensed under the MIT License. You are free to use, copy, modify, and",
+    "// distribute this file. See the LICENSE file at the repository root.",
+]
+
+_MD_LICENSE = [
+    "<!--",
+    "SPDX-License-Identifier: MIT",
+    "Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>",
+    "Licensed under the MIT License. See the LICENSE file at the repository root.",
+    "-->",
+]
+
+
+def inject_license(relpath, text):
+    """Prepend the MIT license header. For shaders the header goes right after
+    the `#version` directive (which must stay first); for `.glsl` modules and
+    `.md` files it goes at the very top. Other file types are left untouched."""
+    ext = os.path.splitext(relpath)[1]
+    lines = text.split("\n")
+    if ext == ".md":
+        sep = [] if (lines and lines[0] == "") else [""]
+        return "\n".join(_MD_LICENSE + sep + lines)
+    if ext not in (".glsl", ".frag", ".vert"):
+        return text
+    first = next((i for i, ln in enumerate(lines) if ln.strip()), None)
+    if first is not None and lines[first].lstrip().startswith("#version"):
+        rest = lines[first + 1:]
+        sep = [] if (rest and rest[0] == "") else [""]
+        return "\n".join(lines[:first + 1] + _GLSL_LICENSE + sep + rest)
+    sep = [] if (lines and lines[0] == "") else [""]
+    return "\n".join(_GLSL_LICENSE + sep + lines)
+
+
 def write_file(relpath, text):
     full = os.path.join(HERE, relpath)
+    text = inject_license(relpath, text)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w") as f:
         f.write(text if text.endswith("\n") else text + "\n")

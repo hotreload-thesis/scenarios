@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+//
+// Licensed under the MIT License. You are free to use, copy, modify, and
+// distribute this file. See the LICENSE file at the repository root.
+
 // Directional / point / spot lights evaluated against a BrdfSurface.
 
 #ifndef LIGHTING_PUNCTUAL_GLSL_

@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+//
+// Licensed under the MIT License. You are free to use, copy, modify, and
+// distribute this file. See the LICENSE file at the repository root.
+
 // Procedural shadow stand-in + PCF filtering (no shadow map needed).
 
 #ifndef LIGHTING_SHADOW_GLSL_

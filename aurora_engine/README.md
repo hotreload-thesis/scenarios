@@ -1,3 +1,9 @@
+<!--
+SPDX-License-Identifier: MIT
+Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+Licensed under the MIT License. See the LICENSE file at the repository root.
+-->
+
 # aurora_engine — large layered-engine invalidation scenario
 
 A deliberately large, realistically-structured shader codebase used to

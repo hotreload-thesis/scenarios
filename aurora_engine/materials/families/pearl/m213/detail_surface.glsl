@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+//
+// Licensed under the MIT License. You are free to use, copy, modify, and
+// distribute this file. See the LICENSE file at the repository root.
+
 // Private surface detail — pearl #213.
 
 #ifndef MATERIALS_FAMILIES_PEARL_M213_DETAIL_SURFACE_GLSL_

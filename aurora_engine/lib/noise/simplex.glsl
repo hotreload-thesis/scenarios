@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+//
+// Licensed under the MIT License. You are free to use, copy, modify, and
+// distribute this file. See the LICENSE file at the repository root.
+
 // Compact 2D simplex noise (IQ). 3D variant blends three planes.
 
 #ifndef NOISE_SIMPLEX_GLSL_

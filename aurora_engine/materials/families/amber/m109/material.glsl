@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+//
+// Licensed under the MIT License. You are free to use, copy, modify, and
+// distribute this file. See the LICENSE file at the repository root.
+
 // Concrete material — amber #109.
 
 #ifndef MATERIALS_FAMILIES_AMBER_M109_MATERIAL_GLSL_

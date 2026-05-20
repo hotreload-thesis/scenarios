@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+//
+// Licensed under the MIT License. You are free to use, copy, modify, and
+// distribute this file. See the LICENSE file at the repository root.
+
 // wide_tree leaf 1_1_0.
 float wide_l3_1_1_0(vec2 uv, float t) {
     float k = float(1 * 9 + 1 * 3 + 0 + 1) / 27.0;

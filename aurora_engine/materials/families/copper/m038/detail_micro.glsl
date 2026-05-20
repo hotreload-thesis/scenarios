@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+//
+// Licensed under the MIT License. You are free to use, copy, modify, and
+// distribute this file. See the LICENSE file at the repository root.
+
 // Private micro-detail leaf — copper #38.
 
 #ifndef MATERIALS_FAMILIES_COPPER_M038_DETAIL_MICRO_GLSL_

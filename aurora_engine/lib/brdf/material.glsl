@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+//
+// Licensed under the MIT License. You are free to use, copy, modify, and
+// distribute this file. See the LICENSE file at the repository root.
+
 // BrdfSurface struct + the full BRDF evaluation that ties the lobes together.
 
 #ifndef BRDF_MATERIAL_GLSL_

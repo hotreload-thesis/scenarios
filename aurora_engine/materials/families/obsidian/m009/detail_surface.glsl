@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 mlesayan <qwert11223381@gmail.com>
+//
+// Licensed under the MIT License. You are free to use, copy, modify, and
+// distribute this file. See the LICENSE file at the repository root.
+
 // Private surface detail — obsidian #9.
 
 #ifndef MATERIALS_FAMILIES_OBSIDIAN_M009_DETAIL_SURFACE_GLSL_
